@@ -69,7 +69,7 @@ export default function BlogPage() {
                   <span className="text-primary text-xs">📝</span>
                 </div>
                 <span className="text-sm font-medium text-foreground">
-                  alexdev / blog
+                  PrimMiya / blog
                 </span>
               </div>
               <p className="text-sm text-muted-foreground">

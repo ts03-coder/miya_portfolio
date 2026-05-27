@@ -2,14 +2,8 @@
 
 import { useMemo } from "react";
 
-function getContributionLevel(): number {
-  const rand = Math.random();
-  if (rand < 0.3) return 0;
-  if (rand < 0.5) return 1;
-  if (rand < 0.7) return 2;
-  if (rand < 0.9) return 3;
-  return 4;
-}
+// Pre-computed pixel art: "I ❤ React" mapped onto 52×7 contribution grid
+const PIXEL_ART_WEEKS: number[][] = [[4,0,0,0,0,0,4],[4,0,0,0,0,0,4],[4,4,4,4,4,4,4],[4,0,0,0,0,0,4],[4,0,0,0,0,0,4],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,4,4,4,0,0,0],[4,4,4,4,4,0,0],[0,4,4,4,4,4,0],[4,4,4,4,4,0,0],[0,4,4,4,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[4,4,4,4,4,4,4],[4,0,0,4,0,0,0],[4,0,0,4,4,0,0],[4,0,0,4,0,4,0],[0,4,4,0,0,0,4],[0,0,0,0,0,0,0],[0,0,0,4,4,4,0],[0,0,4,0,4,0,4],[0,0,4,0,4,0,4],[0,0,4,0,4,0,4],[0,0,0,4,4,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,4,0],[0,0,4,0,4,0,4],[0,0,4,0,4,0,4],[0,0,4,0,4,0,4],[0,0,0,4,4,4,4],[0,0,0,0,0,0,0],[0,0,0,4,4,4,0],[0,0,4,0,0,0,4],[0,0,4,0,0,0,4],[0,0,4,0,0,0,4],[0,0,0,4,0,4,0],[0,0,0,0,0,0,0],[0,0,4,0,0,0,0],[0,0,4,0,0,0,0],[4,4,4,4,4,4,0],[0,0,4,0,0,0,4]];
 
 const LEVELS = [
   "bg-secondary",
@@ -20,21 +14,9 @@ const LEVELS = [
 ];
 
 export function ContributionGraph() {
-  const weeks = useMemo(() => {
-    const weeksData = [];
-    for (let w = 0; w < 52; w++) {
-      const days = [];
-      for (let d = 0; d < 7; d++) {
-        days.push(getContributionLevel());
-      }
-      weeksData.push(days);
-    }
-    return weeksData;
-  }, []);
-
   const totalContributions = useMemo(() => {
-    return weeks.flat().reduce((acc, level) => acc + level * 3, 0);
-  }, [weeks]);
+    return PIXEL_ART_WEEKS.flat().reduce((acc, level) => acc + level * 3, 0);
+  }, []);
 
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -43,19 +25,19 @@ export function ContributionGraph() {
       <h2 className="text-sm font-medium text-foreground mb-2">
         {totalContributions} contributions in the last year
       </h2>
-      
+
       {/* Graph */}
       <div className="overflow-x-auto">
         <div className="inline-block">
           {/* Month labels */}
           <div className="flex mb-1 text-xs text-muted-foreground pl-8">
-            {months.map((month, i) => (
-              <span key={month} className="flex-1" style={{ minWidth: `${52 / 12 * 13}px` }}>
+            {months.map((month) => (
+              <span key={month} className="flex-1" style={{ minWidth: `${(52 / 12) * 13}px` }}>
                 {month}
               </span>
             ))}
           </div>
-          
+
           <div className="flex gap-1">
             {/* Day labels */}
             <div className="flex flex-col justify-between text-xs text-muted-foreground pr-2 py-0.5">
@@ -63,10 +45,10 @@ export function ContributionGraph() {
               <span className="h-3 leading-3">Wed</span>
               <span className="h-3 leading-3">Fri</span>
             </div>
-            
+
             {/* Contribution cells */}
             <div className="flex gap-[3px]">
-              {weeks.map((week, weekIndex) => (
+              {PIXEL_ART_WEEKS.map((week, weekIndex) => (
                 <div key={weekIndex} className="flex flex-col gap-[3px]">
                   {week.map((level, dayIndex) => (
                     <div
@@ -81,7 +63,7 @@ export function ContributionGraph() {
           </div>
         </div>
       </div>
-      
+
       {/* Legend */}
       <div className="flex items-center justify-end gap-2 mt-3 text-xs text-muted-foreground">
         <span>Less</span>

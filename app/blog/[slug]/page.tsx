@@ -62,7 +62,7 @@ export default async function BlogPostPage({
                   <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
                     <span className="text-primary text-xs">📝</span>
                   </div>
-                  <span>alexdev / blog</span>
+                  <span>PrimMiya / blog</span>
                 </div>
 
                 <h1 className="text-2xl font-bold text-foreground mb-4 text-balance">

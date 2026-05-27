@@ -4,7 +4,6 @@ import { ProfileNav } from "@/components/profile-nav";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { RecentProjects } from "@/components/pinned-repos";
 import { ReadmeSection } from "@/components/readme-section";
-import { ActivityOverview } from "@/components/activity-overview";
 
 export default function PortfolioPage() {
   return (
@@ -33,8 +32,6 @@ export default function PortfolioPage() {
               <ContributionGraph />
             </section>
             
-            {/* Activity */}
-            <ActivityOverview />
           </main>
         </div>
       </div>

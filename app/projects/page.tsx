@@ -117,7 +117,7 @@ export default function ProjectsPage() {
                   <span className="text-primary text-xs">📦</span>
                 </div>
                 <span className="text-sm font-medium text-foreground">
-                  alexdev / projects
+                  PrimMiya / projects
                 </span>
               </div>
               <p className="text-sm text-muted-foreground">
